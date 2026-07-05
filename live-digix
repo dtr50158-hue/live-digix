@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>Live Digix X — Aperçu visuel (démo)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Live Digix X — style.css
+   Base : reset, typographie, tokens de couleur (Noir / Blanc / Or)
+   ============================================================ */
+
+:root {
+  /* Couleurs de marque */
+  --gold: #d4af37;
+  --gold-light: #f3d67a;
+  --gold-deep: #a9821f;
+  --white: #ffffff;
+  --ivory: #f7f6f2;
+  --black: #050505;
+  --black-2: #0c0c0c;
+  --black-soft: #121212;
+
+  /* Verre / glassmorphism */
+  --glass-fill: rgba(255, 255, 255, 0.06);
+  --glass-fill-strong: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-gold-border: rgba(212, 175, 55, 0.45);
+  --glass-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+
+  /* Texte */
+  --text-primary: #f8f7f4;
+  --text-muted: #a7a49b;
+  --text-faint: #6f6d66;
+
+  /* États */
+  --success: #3ddc97;
+  --danger: #ff6b6b;
+  --warning: #f3c65f;
+
+  /* Métrique */
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  /* Rythme des animations */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 320ms;
+  --dur-slow: 600ms;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: radial-gradient(circle at 20% -10%, rgba(212, 175, 55, 0.08), transparent 45%),
+    radial-gradient(circle at 100% 0%, rgba(255, 255, 255, 0.04), transparent 40%),
+    var(--black);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: contain;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Sora", "Inter", sans-serif;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mono {
+  font-family: "JetBrains Mono", monospace;
+}
+
+.gold-text {
+  background: linear-gradient(120deg, var(--gold-light), var(--gold), var(--gold-deep));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.pill-soon {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted);
+  border: 1px solid var(--glass-border);
+}
+
+.pill-live {
+  background: rgba(61, 220, 151, 0.12);
+  color: var(--success);
+  border: 1px solid rgba(61, 220, 151, 0.3);
+}
+
+.icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  transition: transform var(--dur-fast) var(--ease-premium), background var(--dur-fast) var(--ease-premium);
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: transform var(--dur-fast) var(--ease-premium), box-shadow var(--dur-fast) var(--ease-premium), opacity var(--dur-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.wide {
+  width: 100%;
+}
+
+.btn.primary {
+  color: #171204;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--gold-deep));
+  box-shadow: 0 14px 30px rgba(212, 175, 55, 0.28);
+}
+
+.btn.primary:active {
+  transform: scale(0.98);
+}
+
+.btn.ghost {
+  color: var(--text-primary);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+}
+
+.btn[disabled] {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.input-shell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  transition: border-color var(--dur-fast) var(--ease-premium);
+}
+
+.input-shell:focus-within {
+  border-color: var(--glass-gold-border);
+}
+
+.input-shell input {
+  flex: 1;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.input-shell .prefix {
+  color: var(--text-faint);
+  font: 700 13px "JetBrains Mono", monospace;
+}
+
+.form-message {
+  min-height: 18px;
+  font-size: 13px;
+  color: var(--danger);
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 20px);
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: rgba(20, 20, 18, 0.92);
+  border: 1px solid var(--glass-gold-border);
+  backdrop-filter: blur(18px);
+  font-size: 13.5px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform var(--dur-mid) var(--ease-premium), opacity var(--dur-mid) var(--ease-premium);
+  z-index: 60;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+/* ============================================================
+   Live Digix X — glass.css
+   Utilitaires Liquid Glass / Glassmorphism
+   ============================================================ */
+
+.glass {
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+}
+
+.glass-strong {
+  background: var(--glass-fill-strong);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(30px) saturate(160%);
+  -webkit-backdrop-filter: blur(30px) saturate(160%);
+}
+
+.glass-panel {
+  border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Reflet lumineux diagonal, discret, qui traverse les panneaux premium */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: -40% -40% auto auto;
+  width: 140%;
+  height: 140%;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.12), transparent 55%);
+  pointer-events: none;
+  transform: rotate(8deg);
+}
+
+/* Halo doré derrière les éléments premium (cartes, solde) */
+.glow-gold {
+  position: relative;
+}
+
+.glow-gold::after {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  background: radial-gradient(circle at 30% 20%, rgba(212, 175, 55, 0.22), transparent 60%);
+  filter: blur(30px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Carte flottante : légère élévation au survol/tap, ombre dynamique */
+.floating-card {
+  transition: transform var(--dur-mid) var(--ease-premium), box-shadow var(--dur-mid) var(--ease-premium);
+  will-change: transform;
+}
+
+.floating-card:hover {
+  transform: translateY(-4px);
+}
+
+.floating-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* Bordure fine et lumineuse dorée, pour les éléments actifs/sélectionnés */
+.edge-gold {
+  border: 1px solid var(--glass-gold-border);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.08);
+}
+
+/* Séparateur subtil en verre, utilisé entre sections */
+.glass-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  border: none;
+}
+/* ============================================================
+   Live Digix X — animation.css
+   Fade / Slide / Skeleton / Ripple / Glow — accéléré GPU
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* --- Fade / Slide d'entrée --- */
+@keyframes ldxFadeUp {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+  to   { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
+@keyframes ldxFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes ldxScaleIn {
+  from { opacity: 0; transform: scale3d(0.94, 0.94, 1); }
+  to   { opacity: 1; transform: scale3d(1, 1, 1); }
+}
+
+.anim-fade-up {
+  animation: ldxFadeUp var(--dur-slow) var(--ease-premium) both;
+}
+
+.anim-fade-in {
+  animation: ldxFadeIn var(--dur-mid) var(--ease-premium) both;
+}
+
+.anim-scale-in {
+  animation: ldxScaleIn var(--dur-mid) var(--ease-premium) both;
+}
+
+/* Décalage en cascade pour les listes (quick actions, transactions) */
+.stagger > * {
+  animation: ldxFadeUp var(--dur-slow) var(--ease-premium) both;
+}
+.stagger > *:nth-child(1) { animation-delay: 0ms; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(6) { animation-delay: 200ms; }
+
+/* Transition entre écrans (Home / Transfer / History / Profile) */
+.screen {
+  display: none;
+}
+
+.screen.active {
+  display: block;
+  animation: ldxFadeUp var(--dur-mid) var(--ease-premium) both;
+}
+
+/* --- Skeleton loading (pendant le chargement des données réelles) --- */
+@keyframes ldxSkeletonSweep {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  position: relative;
+  color: transparent !important;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0.04) 30%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0.04) 70%);
+  background-size: 200% 100%;
+  animation: ldxSkeletonSweep 1.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.skeleton * {
+  visibility: hidden;
+}
+
+/* --- Ripple (retour tactile simulé sur les boutons) --- */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: ldxRipple 560ms ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes ldxRipple {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+/* --- Glow dynamique au focus / activation --- */
+@keyframes ldxGlowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.35); }
+  50%      { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0); }
+}
+
+.glow-pulse {
+  animation: ldxGlowPulse 1.8s var(--ease-premium) infinite;
+}
+
+/* --- Succès (confirmation d'action) --- */
+@keyframes ldxSuccessPop {
+  0%   { transform: scale(0.6); opacity: 0; }
+  60%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.anim-success {
+  animation: ldxSuccessPop 480ms var(--ease-premium) both;
+}
+/* ============================================================
+   Live Digix X — dashboard.css
+   Layout applicatif, navigation, carte de solde, quick actions
+   ============================================================ */
+
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 20px 20px 96px;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --- En-tête : salutation + notifications --- */
+.dash-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.dash-greeting-eyebrow {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.dash-greeting {
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-greeting .wave {
+  display: inline-block;
+  animation: ldxWave 1.8s ease-in-out infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes ldxWave {
+  0%, 100% { transform: rotate(0deg); }
+  15%      { transform: rotate(16deg); }
+  30%      { transform: rotate(-8deg); }
+  45%      { transform: rotate(14deg); }
+  60%      { transform: rotate(0deg); }
+}
+
+/* --- Carte de solde premium --- */
+.balance-card {
+  padding: 26px 24px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(155deg, var(--black-soft) 0%, var(--black-2) 60%, #0a0906 100%);
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.balance-card .balance-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.balance-card .balance-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.balance-card .balance-value {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.balance-card .balance-amount {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 38px;
+  letter-spacing: -0.01em;
+}
+
+.balance-card .balance-currency {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.balance-card .balance-amount.masked {
+  letter-spacing: 6px;
+}
+
+.balance-visibility-btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--gold);
+}
+
+.balance-card .card-chip {
+  position: absolute;
+  right: 24px;
+  bottom: 22px;
+  width: 40px;
+  height: 28px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  opacity: 0.9;
+}
+
+/* --- Bandeau comptes (Principal OMR / Secondaire USD / Émirats AED) --- */
+.accounts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.account-chip {
+  padding: 13px;
+  border-radius: var(--radius-lg);
+  text-align: left;
+  color: var(--text-primary);
+}
+
+.account-chip.active {
+  border-color: var(--glass-gold-border);
+}
+
+.account-chip .tag {
+  font: 800 10.5px "JetBrains Mono", monospace;
+  color: var(--gold-light);
+}
+
+.account-chip .label {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.account-chip .value {
+  margin-top: 6px;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.account-chip .value.masked {
+  letter-spacing: 2px;
+}
+
+/* --- Quick actions --- */
+.section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 4px 0 12px;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.quick-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 8px;
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.quick-action .qa-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: linear-gradient(150deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.05));
+  color: var(--gold-light);
+}
+
+.quick-action.soon .qa-icon {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-faint);
+}
+
+.quick-action span.qa-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quick-action.soon span.qa-label {
+  color: var(--text-faint);
+}
+
+.quick-action .qa-soon-tag {
+  font-size: 9px;
+  font-weight: 800;
+  color: var(--text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* --- Mini graphique d'évolution (sparkline SVG, données réelles) --- */
+.trend-panel {
+  padding: 18px 18px 12px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 26px;
+}
+
+.trend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 8px;
+}
+
+.trend-head span {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.trend-svg {
+  width: 100%;
+  height: 64px;
+  display: block;
+}
+
+.trend-svg path.line {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trend-svg path.fill {
+  fill: url(#trendGradient);
+  opacity: 0.5;
+  stroke: none;
+}
+
+.trend-empty {
+  font-size: 12.5px;
+  color: var(--text-faint);
+  padding: 10px 0 2px;
+}
+
+/* --- Transactions récentes --- */
+.tx-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  margin-bottom: 8px;
+  text-align: left;
+}
+
+.tx-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold-light);
+  flex-shrink: 0;
+}
+
+.tx-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.tx-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tx-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.tx-amount {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+
+.tx-amount.incoming { color: var(--success); }
+.tx-amount.outgoing { color: var(--text-primary); }
+
+.empty-state {
+  padding: 26px 10px;
+  text-align: center;
+  color: var(--text-faint);
+  font-size: 13px;
+}
+
+/* --- Navigation basse fixe --- */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  border-radius: 999px;
+  z-index: 40;
+  max-width: calc(100% - 32px);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  color: var(--text-faint);
+  transition: color var(--dur-fast) var(--ease-premium), background var(--dur-fast) var(--ease-premium);
+}
+
+.nav-item span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.nav-item.active {
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+}
+
+.nav-item.active svg {
+  filter: none;
+}
+
+.nav-item.more-item {
+  color: var(--text-muted);
+}
+
+/* --- Feuille "Plus" (fonctions non encore connectées au backend) --- */
+.sheet-layer {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+  z-index: 50;
+}
+
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 20px 28px;
+  border-radius: 28px 28px 0 0;
+  background: var(--black-soft);
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+}
+
+.sheet-handle {
+  width: 40px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--glass-border);
+  margin: 0 auto 16px;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+/* ============================================================
+   Live Digix X — transfer.css
+   Écran de transfert vers mobile
+   ============================================================ */
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 18px;
+}
+
+.section-head h2 {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-head h2 svg {
+  color: var(--gold);
+}
+
+.transfer-panel {
+  padding: 20px;
+  border-radius: var(--radius-xl);
+}
+
+.transfer-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.amount-row {
+  display: flex;
+  gap: 8px;
+}
+
+.quick-amount {
+  flex: 1;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: center;
+}
+
+.quick-amount.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #171204;
+  border-color: transparent;
+}
+
+.quote-panel {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quote-panel > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.quote-panel > div strong {
+  color: var(--text-primary);
+  font-family: "JetBrains Mono", monospace;
+}
+
+.quote-panel > div.total {
+  padding-top: 8px;
+  border-top: 1px dashed var(--glass-border);
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.quote-panel > div.total strong {
+  color: var(--gold-light);
+}
+
+/* --- Animation plein écran de traitement du transfert --- */
+.transfer-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.1), transparent 55%), var(--black);
+  text-align: center;
+  padding: 24px;
+}
+
+.transfer-overlay .spinner-ring {
+  width: 88px;
+  height: 88px;
+  border-radius: 999px;
+  border: 3px solid var(--glass-border);
+  border-top-color: var(--gold);
+  animation: ldxSpin 900ms linear infinite;
+}
+
+@keyframes ldxSpin {
+  to { transform: rotate(360deg); }
+}
+
+.transfer-overlay .step-label {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-height: 20px;
+}
+
+.transfer-overlay .progress-track {
+  width: 220px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.transfer-overlay .progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-light), var(--gold));
+  transition: width 260ms linear;
+}
+
+.transfer-overlay .success-check {
+  width: 72px;
+  height: 72px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  background: rgba(61, 220, 151, 0.14);
+  border: 1px solid rgba(61, 220, 151, 0.4);
+  color: var(--success);
+}
+/* ============================================================
+   Live Digix X — history.css
+   Écran historique : filtres + recherche + liste
+   ============================================================ */
+
+.history-filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 16px;
+  scrollbar-width: none;
+}
+
+.history-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-chip {
+  flex-shrink: 0;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #171204;
+  border-color: transparent;
+}
+
+.history-search {
+  margin-bottom: 16px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+/* ============================================================
+   Live Digix X — profile.css
+   Écran d'authentification + profil (réutilise les tokens globaux)
+   ============================================================ */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 30px 26px;
+  border-radius: var(--radius-xl);
+}
+
+.auth-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.brand-mark {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font: 800 15px "Sora", sans-serif;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  color: #171204;
+}
+
+.brand-name {
+  font-size: 18px;
+  font-weight: 800;
+  font-family: "Sora", sans-serif;
+}
+
+.brand-name span {
+  color: var(--gold);
+}
+
+.brand-tagline {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.auth-tabs {
+  display: flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass-fill);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 22px;
+}
+
+.auth-tab {
+  flex: 1;
+  padding: 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.auth-tab.active {
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: #171204;
+}
+
+.auth-form {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-form.active {
+  display: flex;
+}
+
+/* --- Profil --- */
+.profile-panel {
+  padding: 26px 22px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.avatar {
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font: 800 24px "Sora", sans-serif;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+  color: #171204;
+}
+
+.profile-panel h2 {
+  font-size: 18px;
+}
+
+.identity-chip {
+  display: inline-flex;
+  margin-top: 6px;
+  color: var(--text-muted);
+  font: 700 12px "JetBrains Mono", monospace;
+  letter-spacing: 2px;
+}
+
+.profile-panel code {
+  display: inline-block;
+  margin-top: 10px;
+  font: 700 11px "JetBrains Mono", monospace;
+  color: var(--text-faint);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.profile-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+}
+
+.profile-row .left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.profile-row .left svg {
+  color: var(--gold);
+}
+/* ============================================================
+   Live Digix X — responsive.css
+   ============================================================ */
+
+@media (min-width: 720px) {
+  .app-main {
+    max-width: 620px;
+    padding-top: 32px;
+  }
+
+  .balance-card .balance-amount {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .quick-actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .quick-action {
+    padding: 12px 6px;
+  }
+
+  .balance-card .balance-amount {
+    font-size: 32px;
+  }
+}
+
+@media (max-width: 560px) {
+  .accounts-strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================
+   Bandeau de démonstration — ajouté uniquement pour cet aperçu,
+   n'existe pas dans l'application réelle.
+   ============================================================ */
+.demo-banner {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--gold-light);
+  background: rgba(5, 5, 5, 0.92);
+  border-bottom: 1px solid var(--glass-gold-border);
+  backdrop-filter: blur(10px);
+}
+.demo-hint {
+  font-size: 12px;
+  color: var(--text-faint);
+  text-align: center;
+  margin-top: 14px;
+}
+</style>
+</head>
+<body>
+  <div class="demo-banner">🔎 Aperçu visuel — données fictives, non connecté à l'API réelle</div>
+
+  <svg aria-hidden="true" class="hidden">
+    <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3.5 11.5 12 4l8.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10.5V20h4.4v-5.4h4.2V20h4.4v-9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3 3.7 10.2l7.1 3.1L14 20.5 21 3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m10.8 13.3 4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ic-history" viewBox="0 0 24 24"><path d="M12 7.5v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4.4 9.5a8 8 0 1 1-.2 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M4 5.5v4.2h4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5.2 19.5c1.4-3.1 3.8-4.6 6.8-4.6s5.4 1.5 6.8 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ic-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="19" cy="12" r="1.6" fill="currentColor"/></symbol>
+    <symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M16 8V5.8A1.8 1.8 0 0 0 14.2 4H5.8A1.8 1.8 0 0 0 4 5.8v8.4A1.8 1.8 0 0 0 5.8 16H8" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="ic-log-out" viewBox="0 0 24 24"><path d="M10 5H5.8A1.8 1.8 0 0 0 4 6.8v10.4A1.8 1.8 0 0 0 5.8 19H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M15 8l4 4-4 4M19 12H9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M3 12s3.6-6.5 9-6.5S21 12 21 12s-3.6 6.5-9 6.5S3 12 3 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="ic-eye-off" viewBox="0 0 24 24"><path d="M3.5 3.5l17 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10.6 5.7A9.9 9.9 0 0 1 12 5.5c5.4 0 9 6.5 9 6.5a15.6 15.6 0 0 1-2.9 3.6M6.5 7.4A15.9 15.9 0 0 0 3 12s3.6 6.5 9 6.5c1.2 0 2.3-.2 3.3-.6M9.6 9.6a2.6 2.6 0 0 0 3.6 3.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-receive" viewBox="0 0 24 24"><path d="M12 4v13M12 17l-4.5-4.5M12 17l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.5 20h15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ic-bank" viewBox="0 0 24 24"><path d="M4 10.5 12 5l8 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M5.5 10.5V19h13v-8.5M9 19v-5M15 19v-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="ic-crypto" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.5 9.2h3.6a1.7 1.7 0 0 1 0 3.4H9.5m0-3.4v6.8m0-3.4h4a1.7 1.7 0 0 1 0 3.4h-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="ic-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="ic-invest" viewBox="0 0 24 24"><path d="M4 18 9 12l4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ic-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.8" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4 12h2.2M17.8 12H20M12 4v2.2M12 17.8V20M6.3 6.3l1.5 1.5M16.2 16.2l1.5 1.5M6.3 17.7l1.5-1.5M16.2 7.8l1.5-1.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+  </svg>
+
+  <!-- ============ AUTHENTIFICATION ============ -->
+  <div class="auth-shell" id="authShell">
+    <section class="auth-card glass glass-panel anim-fade-up">
+      <div class="auth-brand">
+        <div class="brand-mark">LDX</div>
+        <div>
+          <div class="brand-name">Live <span class="gold-text">Digix</span> X</div>
+          <div class="brand-tagline">Premium wallet · Oman</div>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button class="auth-tab active" type="button" data-auth-tab="login">Connexion</button>
+        <button class="auth-tab" type="button" data-auth-tab="register">Créer un wallet</button>
+      </div>
+
+      <form class="auth-form active" id="loginForm">
+        <label class="field">
+          <span>Mobile Oman</span>
+          <div class="input-shell">
+            <span class="prefix">+968</span>
+            <input name="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="9123 4567" value="9123 4567" required>
+          </div>
+        </label>
+        <label class="field">
+          <span>Mot de passe</span>
+          <div class="input-shell">
+            <input name="password" type="password" autocomplete="current-password" minlength="8" value="demodemo" required>
+          </div>
+        </label>
+        <button class="btn primary wide" type="submit">Entrer</button>
+        <p class="form-message" id="loginMessage"></p>
+        <p class="demo-hint">Aperçu : n'importe quel numéro/mot de passe valide fonctionne et ouvre un wallet de démonstration déjà rempli.</p>
+      </form>
+
+      <form class="auth-form" id="registerForm">
+        <label class="field">
+          <span>Nom du titulaire</span>
+          <div class="input-shell">
+            <input name="fullName" autocomplete="name" maxlength="80" required>
+          </div>
+        </label>
+        <label class="field">
+          <span>Mobile Oman</span>
+          <div class="input-shell">
+            <span class="prefix">+968</span>
+            <input name="phone" inputmode="numeric" autocomplete="tel" maxlength="11" placeholder="9234 5678" required>
+          </div>
+        </label>
+        <label class="field">
+          <span>Mot de passe</span>
+          <div class="input-shell">
+            <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+        </label>
+        <button class="btn primary wide" type="submit">Ouvrir le wallet</button>
+        <p class="form-message" id="registerMessage"></p>
+        <p class="demo-hint">Aperçu : crée un wallet de démo vide (solde 0), pour tester les états "aucune donnée".</p>
+      </form>
+    </section>
+  </div>
+
+  <!-- ============ APPLICATION ============ -->
+  <div class="app-shell hidden" id="appShell">
+    <main class="app-main">
+
+      <!-- ---------- DASHBOARD ---------- -->
+      <section class="screen active" id="screen-dashboard">
+        <header class="dash-header anim-fade-up">
+          <div>
+            <p class="dash-greeting-eyebrow" id="dashSubGreeting">—</p>
+            <h1 class="dash-greeting" id="dashGreeting">Bonjour <span class="wave">👋</span></h1>
+          </div>
+          <button class="icon-btn" type="button" id="refreshDashBtn" title="Actualiser"><svg><use href="#ic-history"/></svg></button>
+        </header>
+
+        <div class="balance-card glass-strong glass-panel glow-gold anim-fade-up">
+          <div class="balance-top">
+            <span class="balance-label">Solde disponible</span>
+            <button class="balance-visibility-btn" type="button" id="toggleBalanceBtn" aria-pressed="false">
+              <svg><use href="#ic-eye"/></svg>
+            </button>
+          </div>
+          <div class="balance-value">
+            <span class="balance-amount masked" id="balanceAmount">••••••</span>
+            <span class="balance-currency" id="balanceCurrencyLabel">OMR</span>
+          </div>
+          <span class="card-chip"></span>
+        </div>
+
+        <div class="accounts-strip stagger" id="accountsStrip">
+          <button class="account-chip glass floating-card active" type="button" data-currency="OMR">
+            <div class="tag">OMR</div>
+            <div class="label">Principal</div>
+            <div class="value masked">••••••</div>
+          </button>
+          <button class="account-chip glass floating-card" type="button" data-currency="USD">
+            <div class="tag">USD</div>
+            <div class="label">Secondaire</div>
+            <div class="value masked">••••••</div>
+          </button>
+          <button class="account-chip glass floating-card" type="button" data-currency="AED">
+            <div class="tag">AED</div>
+            <div class="label">Émirats</div>
+            <div class="value masked">••••••</div>
+          </button>
+        </div>
+
+        <p class="section-title">Actions rapides</p>
+        <div class="quick-actions stagger">
+          <button class="quick-action glass floating-card" type="button" data-screen-link="transfer">
+            <span class="qa-icon"><svg><use href="#ic-send"/></svg></span>
+            <span class="qa-label">Transfert</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Recevoir">
+            <span class="qa-icon"><svg><use href="#ic-receive"/></svg></span>
+            <span class="qa-label">Recevoir</span>
+            <span class="qa-soon-tag">Bientôt</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Banque">
+            <span class="qa-icon"><svg><use href="#ic-bank"/></svg></span>
+            <span class="qa-label">Banque</span>
+            <span class="qa-soon-tag">Bientôt</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Crypto">
+            <span class="qa-icon"><svg><use href="#ic-crypto"/></svg></span>
+            <span class="qa-label">Crypto</span>
+            <span class="qa-soon-tag">Bientôt</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Cartes">
+            <span class="qa-icon"><svg><use href="#ic-card"/></svg></span>
+            <span class="qa-label">Cartes</span>
+            <span class="qa-soon-tag">Bientôt</span>
+          </button>
+          <button class="quick-action glass floating-card" type="button" data-screen-link="history">
+            <span class="qa-icon"><svg><use href="#ic-history"/></svg></span>
+            <span class="qa-label">Historique</span>
+          </button>
+        </div>
+
+        <div class="trend-panel glass glass-panel">
+          <div class="trend-head">
+            <span>Évolution récente</span>
+            <span id="profileInitialsMini" class="mono"></span>
+          </div>
+          <svg class="trend-svg" id="trendSvg" viewBox="0 0 280 56" preserveAspectRatio="none"></svg>
+          <p class="trend-empty hidden" id="trendEmpty">Pas encore assez de transactions pour un graphique.</p>
+        </div>
+
+        <p class="section-title">Transactions récentes</p>
+        <div id="recentTxList" class="stagger"></div>
+      </section>
+
+      <!-- ---------- TRANSFERT ---------- -->
+      <section class="screen" id="screen-transfer">
+        <div class="section-head">
+          <h2><svg><use href="#ic-send"/></svg> Envoyer vers mobile</h2>
+          <span>Oman</span>
+        </div>
+        <div class="transfer-panel glass glass-panel">
+          <form class="transfer-grid" id="transferForm">
+            <label class="field">
+              <span>Destinataire</span>
+              <div class="input-shell">
+                <span class="prefix">+968</span>
+                <input name="recipientPhone" inputmode="numeric" maxlength="11" placeholder="9234 5678" required>
+              </div>
+            </label>
+            <label class="field">
+              <span>Montant</span>
+              <div class="input-shell">
+                <span class="prefix">OMR</span>
+                <input name="amountOmr" type="number" min="0.001" step="0.001" placeholder="0.000" required>
+              </div>
+            </label>
+            <div class="amount-row">
+              <button type="button" class="quick-amount" data-amount="5">5</button>
+              <button type="button" class="quick-amount" data-amount="10">10</button>
+              <button type="button" class="quick-amount" data-amount="25">25</button>
+              <button type="button" class="quick-amount" data-amount="50">50</button>
+            </div>
+            <div class="quote-panel" id="quotePanel">
+              <div><span>Montant</span><strong>0.000 OMR</strong></div>
+              <div><span>Frais</span><strong>0.000 OMR</strong></div>
+              <div class="total"><span>Total débité</span><strong>0.000 OMR</strong></div>
+              <div><span>Équivalent</span><strong>0.000 USDT</strong></div>
+            </div>
+            <button class="btn primary wide" type="submit">Confirmer le transfert</button>
+            <p class="form-message" id="transferMessage"></p>
+            <p class="demo-hint">Aperçu : essayez un numéro +968 valide (ex. 9234 5678) — le calcul de frais est le vrai calcul du backend.</p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ---------- HISTORIQUE ---------- -->
+      <section class="screen" id="screen-history">
+        <div class="section-head">
+          <h2><svg><use href="#ic-history"/></svg> Historique</h2>
+          <span id="historyCount">0</span>
+        </div>
+        <div class="history-filters">
+          <button class="filter-chip active" data-filter="all" type="button">Tout</button>
+          <button class="filter-chip" data-filter="today" type="button">Aujourd'hui</button>
+          <button class="filter-chip" data-filter="week" type="button">Cette semaine</button>
+          <button class="filter-chip" data-filter="month" type="button">Ce mois</button>
+          <button class="filter-chip" data-filter="completed" type="button">Complété</button>
+          <button class="filter-chip" data-filter="pending" type="button">En attente</button>
+          <button class="filter-chip" data-filter="cancelled" type="button">Annulé</button>
+        </div>
+        <div class="history-search">
+          <div class="input-shell">
+            <input id="historySearch" type="search" placeholder="Rechercher…">
+          </div>
+        </div>
+        <div class="history-list" id="historyList"></div>
+      </section>
+
+      <!-- ---------- PROFIL ---------- -->
+      <section class="screen" id="screen-profile">
+        <div class="profile-panel glass glass-panel">
+          <div class="avatar" id="profileAvatar">LD</div>
+          <h2 id="profileName">Live Digix X</h2>
+          <span class="identity-chip" id="profilePhone">•••• ••••</span>
+          <code id="profileWalletId">LDX</code>
+        </div>
+        <div class="profile-list">
+          <button class="profile-row glass floating-card" type="button" data-soon="Face ID / Empreinte">
+            <span class="left"><svg><use href="#ic-settings"/></svg> Sécurité biométrique</span>
+            <span class="pill pill-soon">Bientôt</span>
+          </button>
+          <button class="profile-row glass floating-card" type="button" data-soon="Paramètres">
+            <span class="left"><svg><use href="#ic-settings"/></svg> Paramètres</span>
+            <span class="pill pill-soon">Bientôt</span>
+          </button>
+          <button class="profile-row glass floating-card" type="button" id="logoutBtn">
+            <span class="left"><svg><use href="#ic-log-out"/></svg> Déconnexion</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ---------- NAVIGATION BASSE ---------- -->
+    <nav class="bottom-nav glass-strong glass-panel">
+      <button class="nav-item active" type="button" data-screen="dashboard"><svg><use href="#ic-home"/></svg><span>Accueil</span></button>
+      <button class="nav-item" type="button" data-screen="transfer"><svg><use href="#ic-send"/></svg><span>Envoyer</span></button>
+      <button class="nav-item" type="button" data-screen="history"><svg><use href="#ic-history"/></svg><span>Historique</span></button>
+      <button class="nav-item" type="button" data-screen="profile"><svg><use href="#ic-user"/></svg><span>Profil</span></button>
+      <button class="nav-item more-item" type="button" id="moreNavBtn"><svg><use href="#ic-more"/></svg><span>Plus</span></button>
+    </nav>
+
+    <!-- ---------- FEUILLE "PLUS" (modules pas encore connectés) ---------- -->
+    <div class="sheet-layer hidden" id="moreSheet">
+      <div class="sheet glass-strong anim-fade-up">
+        <div class="sheet-handle"></div>
+        <p class="section-title">Bientôt disponible</p>
+        <div class="sheet-grid">
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Crypto">
+            <span class="qa-icon"><svg><use href="#ic-crypto"/></svg></span>
+            <span class="qa-label">Crypto</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Cartes">
+            <span class="qa-icon"><svg><use href="#ic-card"/></svg></span>
+            <span class="qa-label">Cartes</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Investissements">
+            <span class="qa-icon"><svg><use href="#ic-invest"/></svg></span>
+            <span class="qa-label">Investir</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Comptes">
+            <span class="qa-icon"><svg><use href="#ic-bank"/></svg></span>
+            <span class="qa-label">Comptes</span>
+          </button>
+          <button class="quick-action glass floating-card soon" type="button" data-soon="Paramètres">
+            <span class="qa-icon"><svg><use href="#ic-settings"/></svg></span>
+            <span class="qa-label">Réglages</span>
+          </button>
+          <button class="quick-action glass floating-card" type="button" id="closeMoreSheet">
+            <span class="qa-icon"><svg><use href="#ic-user"/></svg></span>
+            <span class="qa-label">Fermer</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---------- ANIMATION PLEIN ÉCRAN DE TRANSFERT ---------- -->
+    <div class="transfer-overlay hidden" id="transferOverlay">
+      <div class="spinner-ring" id="transferSpinner"></div>
+      <div class="success-check anim-success hidden" id="transferSuccessIcon">
+        <svg style="width:32px;height:32px"><use href="#ic-invest"/></svg>
+      </div>
+      <p class="step-label" id="transferStepLabel">Préparation…</p>
+      <div class="progress-track"><div class="progress-fill" id="transferProgressFill"></div></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* ============================================================
+     Live Digix X — moteur de DÉMONSTRATION
+     Reproduit fidèlement la logique de app.js / dashboard.js /
+     transfer.js / history.js / profile.js du vrai frontend, mais
+     sans aucun appel réseau : tout est simulé en mémoire.
+     Les formules (frais, validation +968, masquage) sont copiées
+     à l'identique du vrai backend pour rester honnête.
+     ============================================================ */
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+  const CURRENCIES = {
+    OMR: { suffix: "OMR", decimals: 3, toOmr: 1 },
+    USD: { suffix: "USD", decimals: 2, toOmr: 2.6 },
+    AED: { suffix: "AED", decimals: 2, toOmr: 0.702 },
+  };
+
+  // Mêmes constantes que backend/src/config.js (valeurs par défaut)
+  const NETWORK_FEE_OMR = 0.12;
+  const SERVICE_FEE_RATE = 0.003;
+  const DAILY_LIMIT_OMR = 2000;
+  const RATE_UNITS_PER_OMR = 2.6;
+
+  const state = {
+    wallet: null,
+    rate: { unitsPerOmr: RATE_UNITS_PER_OMR },
+    transactions: [],
+    balanceHidden: true,
+    activeCurrency: "OMR",
+    activeScreen: "dashboard",
+  };
+
+  // --------------------------------------------------------------
+  // Persona de démonstration "riche" (utilisée à la connexion)
+  // --------------------------------------------------------------
+  function hoursAgoIso(h) {
+    return new Date(Date.now() - h * 3600 * 1000).toISOString();
+  }
+
+  function buildDemoWallet() {
+    return {
+      fullName: "Ahmed Al-Habsi",
+      phone: "96891234567",
+      walletId: "LDX-8841",
+      balanceOmr: 1284.750,
+    };
+  }
+
+  function buildDemoTransactions() {
+    return [
+      { direction: "outgoing", amountOmr: 25.000, totalOmr: 25.195, counterpartyPhone: "96892345678", status: "completed", createdAt: hoursAgoIso(2) },
+      { direction: "incoming", amountOmr: 150.000, totalOmr: 150.000, counterpartyPhone: "96899887766", status: "completed", createdAt: hoursAgoIso(20) },
+      { direction: "outgoing", amountOmr: 8.500, totalOmr: 8.646, counterpartyPhone: "96891112222", status: "completed", createdAt: hoursAgoIso(46) },
+      { direction: "incoming", amountOmr: 42.300, totalOmr: 42.300, counterpartyPhone: "96893334444", status: "completed", createdAt: hoursAgoIso(70) },
+      { direction: "outgoing", amountOmr: 60.000, totalOmr: 60.300, counterpartyPhone: "96895556666", status: "pending", createdAt: hoursAgoIso(95) },
+      { direction: "outgoing", amountOmr: 15.750, totalOmr: 15.918, counterpartyPhone: "96897778888", status: "cancelled", createdAt: hoursAgoIso(120) },
+      { direction: "incoming", amountOmr: 200.000, totalOmr: 200.000, counterpartyPhone: "96898887777", status: "completed", createdAt: hoursAgoIso(145) },
+      { direction: "outgoing", amountOmr: 33.200, totalOmr: 33.420, counterpartyPhone: "96894443333", status: "completed", createdAt: hoursAgoIso(195) },
+      { direction: "incoming", amountOmr: 75.000, totalOmr: 75.000, counterpartyPhone: "96896665555", status: "completed", createdAt: hoursAgoIso(240) },
+      { direction: "outgoing", amountOmr: 12.000, totalOmr: 12.156, counterpartyPhone: "96892221111", status: "completed", createdAt: hoursAgoIso(360) },
+      { direction: "incoming", amountOmr: 90.500, totalOmr: 90.500, counterpartyPhone: "96891119999", status: "completed", createdAt: hoursAgoIso(480) },
+      { direction: "outgoing", amountOmr: 45.000, totalOmr: 45.255, counterpartyPhone: "96893338888", status: "completed", createdAt: hoursAgoIso(600) },
+    ];
+  }
+
+  // --------------------------------------------------------------
+  // Toast
+  // --------------------------------------------------------------
+  let toastTimer = null;
+  function toast(message) {
+    const el = $("#toast");
+    el.textContent = message;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function notReadyYet(featureName) {
+    toast(`${featureName} arrive bientôt — pas encore connecté.`);
+  }
+
+  // --------------------------------------------------------------
+  // Écrans auth / app
+  // --------------------------------------------------------------
+  function showAuth() {
+    $("#authShell").classList.remove("hidden");
+    $("#appShell").classList.add("hidden");
+  }
+
+  function showApp() {
+    $("#authShell").classList.add("hidden");
+    $("#appShell").classList.remove("hidden");
+  }
+
+  function goToScreen(name) {
+    state.activeScreen = name;
+    $$(".screen").forEach((s) => s.classList.toggle("active", s.id === `screen-${name}`));
+    $$(".nav-item[data-screen]").forEach((n) => n.classList.toggle("active", n.dataset.screen === name));
+    if (name === "history") renderHistory();
+    if (name === "dashboard") renderDashboard();
+    if (name === "profile") renderProfile();
+  }
+
+  // --------------------------------------------------------------
+  // Ripple (retour tactile simulé) — identique à l'app réelle
+  // --------------------------------------------------------------
+  function attachRipple(root = document) {
+    root.addEventListener("pointerdown", (event) => {
+      const target = event.target.closest(".btn, .quick-action, .account-chip, .nav-item, .icon-btn");
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      const ripple = document.createElement("span");
+      const size = Math.max(rect.width, rect.height);
+      ripple.className = "ripple";
+      ripple.style.width = ripple.style.height = `${size}px`;
+      ripple.style.left = `${event.clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${event.clientY - rect.top - size / 2}px`;
+      target.style.position = target.style.position || "relative";
+      target.style.overflow = "hidden";
+      target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+  }
+
+  // --------------------------------------------------------------
+  // Compteur animé — identique à animation.js
+  // --------------------------------------------------------------
+  function animateCounter(el, endValue, { duration = 700, decimals = 3 } = {}) {
+    const startTime = performance.now();
+    function tick(now) {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = endValue * eased;
+      el.textContent = value.toLocaleString("fr-FR", {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+      });
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // --------------------------------------------------------------
+  // Utilitaires Oman — copiés de backend/src/utils/oman.js
+  // --------------------------------------------------------------
+  function normalizeOmanMobile(value) {
+    const digits = String(value || "").replace(/\D/g, "");
+    const local = digits.startsWith("968") ? digits.slice(3) : digits;
+    if (!/^[079]\d{7}$/.test(local)) return null;
+    return `968${local}`;
+  }
+
+  function maskPhone(phone) {
+    const digits = String(phone || "").replace(/\D/g, "");
+    const local = digits.startsWith("968") ? digits.slice(3) : digits;
+    if (local.length < 4) return "•••• ••••";
+    return `•••• ${local.slice(-4)}`;
+  }
+
+  // --------------------------------------------------------------
+  // Calcul du devis — copié de backend/src/utils/money.js +
+  // backend/src/services/transferService.js
+  // --------------------------------------------------------------
+  function computeQuote(amountOmr) {
+    const amountBaisa = Math.round(Number(amountOmr) * 1000);
+    if (!Number.isFinite(amountBaisa) || amountBaisa <= 0) return null;
+    const feeBaisa = Math.ceil(NETWORK_FEE_OMR * 1000 + amountBaisa * SERVICE_FEE_RATE);
+    const totalBaisa = amountBaisa + feeBaisa;
+    return {
+      amountOmr: amountBaisa / 1000,
+      feeOmr: feeBaisa / 1000,
+      totalOmr: totalBaisa / 1000,
+      cryptoAmountUsdt: Number(((amountBaisa / 1000) * state.rate.unitsPerOmr).toFixed(3)),
+    };
+  }
+
+  function renderQuote(quote) {
+    $("#quotePanel").innerHTML = `
+      <div><span>Montant</span><strong>${quote.amountOmr.toFixed(3)} OMR</strong></div>
+      <div><span>Frais</span><strong>${quote.feeOmr.toFixed(3)} OMR</strong></div>
+      <div class="total"><span>Total débité</span><strong>${quote.totalOmr.toFixed(3)} OMR</strong></div>
+      <div><span>Équivalent</span><strong>${quote.cryptoAmountUsdt.toFixed(3)} USDT</strong></div>
+    `;
+  }
+
+  // --------------------------------------------------------------
+  // DASHBOARD — identique à dashboard.js
+  // --------------------------------------------------------------
+  const MASK = "••••••";
+
+  function greetingWord() {
+    const hour = new Date().getHours();
+    if (hour < 5) return "Bonne nuit";
+    if (hour < 12) return "Bonjour";
+    if (hour < 18) return "Bon après-midi";
+    return "Bonsoir";
+  }
+
+  function amountForCurrency(code, balanceOmr) {
+    const currency = CURRENCIES[code];
+    const value = balanceOmr / currency.toOmr;
+    return value.toLocaleString("fr-FR", {
+      minimumFractionDigits: currency.decimals,
+      maximumFractionDigits: currency.decimals,
+    });
+  }
+
+  function renderTrend(transactions) {
+    const svg = $("#trendSvg");
+    const empty = $("#trendEmpty");
+    if (!transactions.length) {
+      svg.classList.add("hidden");
+      empty.classList.remove("hidden");
+      return;
+    }
+    svg.classList.remove("hidden");
+    empty.classList.add("hidden");
+
+    const recent = transactions.slice(0, 12).slice().reverse();
+    let running = 0;
+    const points = recent.map((tx) => {
+      running += tx.direction === "incoming" ? tx.totalOmr : -tx.totalOmr;
+      return running;
+    });
+    if (!points.length) return;
+
+    const min = Math.min(...points, 0);
+    const max = Math.max(...points, 0);
+    const range = max - min || 1;
+    const w = 280, h = 56;
+    const stepX = points.length > 1 ? w / (points.length - 1) : 0;
+    const coords = points.map((v, i) => [i * stepX, h - ((v - min) / range) * h]);
+    const linePath = coords.map(([x, y], i) => `${i === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+    const fillPath = `${linePath} L${w},${h} L0,${h} Z`;
+
+    svg.innerHTML = `
+      <defs>
+        <linearGradient id="trendGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#d4af37" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path class="fill" d="${fillPath}"></path>
+      <path class="line" d="${linePath}"></path>
+    `;
+  }
+
+  function renderRecentTx(rows) {
+    const list = $("#recentTxList");
+    list.innerHTML = "";
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty-state">Aucune transaction pour le moment.</p>';
+      return;
+    }
+    for (const tx of rows) {
+      const row = document.createElement("button");
+      row.type = "button";
+      row.className = "tx-row glass floating-card";
+      const sign = tx.direction === "incoming" ? "+" : "-";
+      row.innerHTML = `
+        <span class="tx-icon"><svg><use href="#ic-send"></use></svg></span>
+        <span class="tx-info">
+          <span class="tx-title">${tx.direction === "incoming" ? "Reçu de" : "Envoyé à"} ${maskPhone(tx.counterpartyPhone)}</span>
+          <span class="tx-meta">${new Date(tx.createdAt).toLocaleDateString("fr-FR")} · ${tx.status}</span>
+        </span>
+        <span class="tx-amount ${tx.direction}">${sign}${Number(tx.totalOmr).toFixed(3)} OMR</span>
+      `;
+      list.appendChild(row);
+    }
+  }
+
+  function renderDashboard() {
+    const wallet = state.wallet;
+    if (!wallet) return;
+    const hidden = state.balanceHidden;
+    const currency = CURRENCIES[state.activeCurrency];
+
+    $("#dashGreeting").innerHTML = `${greetingWord()}, ${wallet.fullName.split(" ")[0]} <span class="wave">👋</span>`;
+    $("#dashSubGreeting").textContent = new Date().toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+    $("#profileInitialsMini").textContent = wallet.fullName.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+
+    $("#balanceCurrencyLabel").textContent = currency.suffix;
+    const amountEl = $("#balanceAmount");
+    amountEl.classList.toggle("masked", hidden);
+    if (hidden) {
+      amountEl.textContent = MASK;
+    } else {
+      animateCounter(amountEl, wallet.balanceOmr / currency.toOmr, { decimals: currency.decimals });
+    }
+    $("#toggleBalanceBtn").innerHTML = hidden
+      ? '<svg><use href="#ic-eye"/></svg>'
+      : '<svg><use href="#ic-eye-off"/></svg>';
+
+    $$(".account-chip").forEach((chip) => {
+      const code = chip.dataset.currency;
+      chip.classList.toggle("active", code === state.activeCurrency);
+      const valueEl = chip.querySelector(".value");
+      valueEl.classList.toggle("masked", hidden);
+      valueEl.textContent = hidden ? MASK : amountForCurrency(code, wallet.balanceOmr);
+    });
+
+    renderTrend(state.transactions);
+    renderRecentTx(state.transactions.slice(0, 5));
+  }
+
+  // --------------------------------------------------------------
+  // HISTORIQUE — identique à history.js
+  // --------------------------------------------------------------
+  let activeFilter = "all";
+  let searchTerm = "";
+
+  function matchesFilter(tx) {
+    const now = new Date();
+    const created = new Date(tx.createdAt);
+    switch (activeFilter) {
+      case "today": return created.toDateString() === now.toDateString();
+      case "week": { const w = new Date(now); w.setDate(now.getDate() - 7); return created >= w; }
+      case "month": return created.getMonth() === now.getMonth() && created.getFullYear() === now.getFullYear();
+      case "completed": return tx.status === "completed";
+      case "pending": return tx.status === "pending";
+      case "cancelled": return tx.status === "cancelled";
+      default: return true;
+    }
+  }
+
+  function matchesSearch(tx) {
+    if (!searchTerm) return true;
+    const haystack = `${tx.counterpartyPhone || ""} ${tx.status} ${tx.totalOmr}`.toLowerCase();
+    return haystack.includes(searchTerm);
+  }
+
+  function renderHistory() {
+    const list = $("#historyList");
+    const rows = (state.transactions || []).filter((tx) => matchesFilter(tx) && matchesSearch(tx));
+    $("#historyCount").textContent = String(rows.length);
+    list.innerHTML = "";
+    if (!rows.length) {
+      list.innerHTML = '<p class="empty-state">Aucun résultat pour ce filtre.</p>';
+      return;
+    }
+    for (const tx of rows) {
+      const row = document.createElement("div");
+      row.className = "tx-row glass floating-card";
+      const sign = tx.direction === "incoming" ? "+" : "-";
+      row.innerHTML = `
+        <span class="tx-icon"><svg><use href="#ic-send"></use></svg></span>
+        <span class="tx-info">
+          <span class="tx-title">${tx.direction === "incoming" ? "Reçu de" : "Envoyé à"} ${maskPhone(tx.counterpartyPhone)}</span>
+          <span class="tx-meta">${new Date(tx.createdAt).toLocaleString("fr-FR")} · ${tx.status}</span>
+        </span>
+        <span class="tx-amount ${tx.direction}">${sign}${Number(tx.totalOmr).toFixed(3)} OMR</span>
+      `;
+      list.appendChild(row);
+    }
+  }
+
+  // --------------------------------------------------------------
+  // PROFIL — identique à profile.js
+  // --------------------------------------------------------------
+  function renderProfile() {
+    const wallet = state.wallet;
+    if (!wallet) return;
+    $("#profileAvatar").textContent = wallet.fullName.split(" ").map((p) => p[0]).slice(0, 2).join("").toUpperCase();
+    $("#profileName").textContent = wallet.fullName;
+    $("#profilePhone").textContent = "•••• ••••";
+    $("#profileWalletId").textContent = wallet.walletId;
+  }
+
+  // --------------------------------------------------------------
+  // TRANSFERT — identique à transfer.js (mais résolu en local)
+  // --------------------------------------------------------------
+  const STEPS = ["Préparation de la transaction…", "Vérification du compte…", "Contrôle de sécurité…", "Validation…", "Autorisation…", "Envoi…"];
+  let stepInterval = null;
+
+  function runTransferAnimation() {
+    const overlay = $("#transferOverlay");
+    const label = $("#transferStepLabel");
+    const fill = $("#transferProgressFill");
+    overlay.classList.remove("hidden");
+    $("#transferSuccessIcon").classList.add("hidden");
+    $("#transferSpinner").classList.remove("hidden");
+    let i = 0;
+    label.textContent = STEPS[0];
+    fill.style.width = "8%";
+    stepInterval = setInterval(() => {
+      i = Math.min(i + 1, STEPS.length - 1);
+      label.textContent = STEPS[i];
+      fill.style.width = `${((i + 1) / STEPS.length) * 90}%`;
+    }, 480);
+  }
+
+  function hideOverlay(success) {
+    clearInterval(stepInterval);
+    const overlay = $("#transferOverlay");
+    const label = $("#transferStepLabel");
+    const fill = $("#transferProgressFill");
+    if (success) {
+      fill.style.width = "100%";
+      label.textContent = "Transfert réussi";
+      $("#transferSpinner").classList.add("hidden");
+      $("#transferSuccessIcon").classList.remove("hidden");
+      setTimeout(() => overlay.classList.add("hidden"), 900);
+    } else {
+      overlay.classList.add("hidden");
+    }
+  }
+
+  function todaysOutgoingTotal() {
+    const now = new Date();
+    return state.transactions
+      .filter((tx) => tx.direction === "outgoing" && tx.status === "completed" && new Date(tx.createdAt).toDateString() === now.toDateString())
+      .reduce((sum, tx) => sum + tx.totalOmr, 0);
+  }
+
+  function initTransfer() {
+    const form = $("#transferForm");
+
+    $$(".quick-amount").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        $$(".quick-amount").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        form.elements.amountOmr.value = btn.dataset.amount;
+        const q = computeQuote(btn.dataset.amount);
+        if (q) renderQuote(q);
+      });
+    });
+
+    form.elements.amountOmr.addEventListener("input", (e) => {
+      const q = computeQuote(e.target.value);
+      renderQuote(q || { amountOmr: 0, feeOmr: 0, totalOmr: 0, cryptoAmountUsdt: 0 });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitBtn = form.querySelector("button[type=submit]");
+      if (submitBtn.disabled) return;
+
+      const data = new FormData(form);
+      const rawPhone = data.get("recipientPhone");
+      const amountOmr = Number(data.get("amountOmr"));
+      $("#transferMessage").textContent = "";
+
+      const recipient = normalizeOmanMobile(rawPhone);
+      if (!recipient) {
+        $("#transferMessage").textContent = "Numéro destinataire invalide. Format attendu : +968 puis 8 chiffres commençant par 9, 7 ou 0.";
+        return;
+      }
+      if (recipient === state.wallet.phone) {
+        $("#transferMessage").textContent = "Le numéro expéditeur et le numéro destinataire doivent être différents.";
+        return;
+      }
+      const quote = computeQuote(amountOmr);
+      if (!quote) {
+        $("#transferMessage").textContent = "Montant invalide.";
+        return;
+      }
+      if (todaysOutgoingTotal() + quote.totalOmr > DAILY_LIMIT_OMR) {
+        $("#transferMessage").textContent = "Limite journalière dépassée pour les transferts sortants.";
+        return;
+      }
+      if (state.wallet.balanceOmr < quote.totalOmr) {
+        $("#transferMessage").textContent = "Solde insuffisant pour couvrir le montant et les frais.";
+        return;
+      }
+
+      submitBtn.disabled = true;
+      runTransferAnimation();
+      // Simule le temps d'un vrai aller-retour réseau.
+      await new Promise((resolve) => setTimeout(resolve, 2200));
+
+      state.wallet.balanceOmr = Number((state.wallet.balanceOmr - quote.totalOmr).toFixed(3));
+      state.transactions.unshift({
+        direction: "outgoing",
+        amountOmr: quote.amountOmr,
+        totalOmr: quote.totalOmr,
+        counterpartyPhone: recipient,
+        status: "completed",
+        createdAt: new Date().toISOString(),
+      });
+
+      hideOverlay(true);
+      form.reset();
+      $$(".quick-amount").forEach((b) => b.classList.remove("active"));
+      renderQuote({ amountOmr: 0, feeOmr: 0, totalOmr: 0, cryptoAmountUsdt: 0 });
+      submitBtn.disabled = false;
+      toast("Transfert envoyé avec succès. (démo)");
+      goToScreen("dashboard");
+    });
+  }
+
+  // --------------------------------------------------------------
+  // Auth (démo) : connexion / création de wallet
+  // --------------------------------------------------------------
+  function bindAuth() {
+    $$(".auth-tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        $$(".auth-tab").forEach((t) => t.classList.toggle("active", t === tab));
+        $$(".auth-form").forEach((f) => f.classList.toggle("active", f.id === `${tab.dataset.authTab}Form`));
+      });
+    });
+
+    $("#loginForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      state.wallet = buildDemoWallet();
+      state.transactions = buildDemoTransactions();
+      state.balanceHidden = true;
+      state.activeCurrency = "OMR";
+      showApp();
+      goToScreen("dashboard");
+      toast(`Bienvenue, ${state.wallet.fullName.split(" ")[0]} (démo).`);
+    });
+
+    $("#registerForm").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.target);
+      const fullName = String(form.get("fullName") || "").trim();
+      const phone = normalizeOmanMobile(form.get("phone"));
+      if (!phone) {
+        $("#registerMessage").textContent = "Numéro invalide. Format attendu : +968 puis 8 chiffres commençant par 9, 7 ou 0.";
+        return;
+      }
+      state.wallet = { fullName: fullName || "Nouveau titulaire", phone, walletId: "LDX-" + Math.floor(1000 + Math.random() * 9000), balanceOmr: 0 };
+      state.transactions = [];
+      state.balanceHidden = true;
+      state.activeCurrency = "OMR";
+      showApp();
+      goToScreen("dashboard");
+      toast("Wallet de démonstration créé (solde 0).");
+    });
+  }
+
+  function bindNav() {
+    $("#toggleBalanceBtn").addEventListener("click", () => {
+      state.balanceHidden = !state.balanceHidden;
+      renderDashboard();
+    });
+    $("#accountsStrip").addEventListener("click", (event) => {
+      const chip = event.target.closest(".account-chip");
+      if (!chip) return;
+      state.activeCurrency = chip.dataset.currency;
+      renderDashboard();
+    });
+    $("#refreshDashBtn").addEventListener("click", () => {
+      toast("Données actualisées. (démo)");
+      renderDashboard();
+    });
+
+    $$(".nav-item[data-screen]").forEach((item) => {
+      item.addEventListener("click", () => goToScreen(item.dataset.screen));
+    });
+    $$("[data-screen-link]").forEach((item) => {
+      item.addEventListener("click", () => goToScreen(item.dataset.screenLink));
+    });
+    $("#moreNavBtn")?.addEventListener("click", () => $("#moreSheet").classList.remove("hidden"));
+    $("#closeMoreSheet")?.addEventListener("click", () => $("#moreSheet").classList.add("hidden"));
+    $("#moreSheet")?.addEventListener("click", (e) => {
+      if (e.target.id === "moreSheet") $("#moreSheet").classList.add("hidden");
+    });
+    $$("[data-soon]").forEach((el) => {
+      el.addEventListener("click", () => notReadyYet(el.dataset.soon));
+    });
+    $("#logoutBtn")?.addEventListener("click", () => {
+      state.wallet = null;
+      state.transactions = [];
+      showAuth();
+      toast("Session fermée.");
+    });
+
+    $$(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        $$(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderHistory();
+      });
+    });
+    $("#historySearch").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderHistory();
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    bindAuth();
+    bindNav();
+    initTransfer();
+    attachRipple();
+    showAuth();
+  });
+})();
+</script>
+</body>
+</html>
